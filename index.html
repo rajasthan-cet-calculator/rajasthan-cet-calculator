@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#062b61">
+<title>Rajasthan CET Marks Calculator</title>
+<style>
+:root{--bg:#041d43;--panel:#07366f;--panel2:#0a447e;--line:#2868b7;--cyan:#00d6ec;--yellow:#ffd21c;--white:#f4f7ff;--muted:#bfd0e8;--red:#ff858e;--green:#54dda5}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#031735,#062c60 55%,#031b3c);color:var(--white);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+header{padding:26px 16px 20px;text-align:center;border-bottom:4px solid var(--yellow);background:#062b61}
+header small{font-weight:800;letter-spacing:.4px;color:#e7efff}h1{margin:7px 0;color:var(--yellow);font-size:clamp(25px,5vw,38px);line-height:1.2}header p{margin:8px 0 0;color:#d5e2f5}
+main{width:min(920px,calc(100% - 24px));margin:24px auto 50px}.panel{background:rgba(7,54,111,.96);border:1px solid #2868b7;border-radius:22px;padding:22px;margin:18px 0;box-shadow:0 12px 28px #00142d55}
+h2{font-size:24px;color:var(--yellow);margin:0 0 20px}h3{font-size:18px;margin:18px 0 10px}.field{margin:14px 0}label{display:block;font-weight:750;margin-bottom:7px}input,select{width:100%;padding:14px 15px;border:2px solid #3478c5;border-radius:14px;background:#05264f;color:white;font-size:16px;outline:none}input:focus,select:focus{border-color:var(--cyan)}.help{color:var(--muted);font-size:13px;line-height:1.6}.checks{display:flex;gap:10px;align-items:flex-start;color:var(--muted);line-height:1.5}.checks input{width:20px;height:20px;flex:0 0 auto;margin-top:2px}
+.choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.choice-grid.series{grid-template-columns:repeat(4,1fr)}.choice{border:2px solid var(--cyan);background:#084779;color:var(--cyan);padding:16px 8px;border-radius:15px;font-size:18px;cursor:pointer}.choice.active{background:var(--cyan);color:#00274f;font-weight:900;box-shadow:0 0 0 4px #00d6ec33}
+button{font:inherit;cursor:pointer}.primary{width:100%;padding:16px;border:0;border-radius:15px;background:var(--yellow);color:#15233a;font-weight:900;font-size:18px;margin-top:16px}.secondary{padding:11px 15px;border:1px solid #83b4ef;border-radius:12px;background:#0b477e;color:white}.danger{border-color:#ff8991;color:#ffb3b8}.answer-head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:var(--muted);font-size:14px;margin:10px 0 18px}.stat{font-weight:900;color:var(--yellow)}.qgroup{margin:18px 0}.qgroup h3{color:var(--yellow)}.qrow{display:grid;grid-template-columns:42px repeat(5,minmax(42px,1fr));gap:7px;align-items:center;padding:7px 5px;border-radius:12px}.qrow:nth-child(even){background:#0b477e88}.qnum{font-weight:900;color:var(--yellow);text-align:center}.bubble{width:100%;aspect-ratio:1/1;max-width:54px;justify-self:center;border:2px solid #a8c6ed;border-radius:50%;background:transparent;color:white;font-size:15px}.bubble.selected{background:var(--cyan);border-color:var(--cyan);color:#00254b;font-weight:900}.bubble.e{border-style:dashed}.result{border:1px solid #3989c7;border-radius:16px;padding:18px;background:#05264f;margin-top:18px}.score{font-size:42px;font-weight:950;color:var(--yellow)}.result-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.result-grid div{background:#0b477e;padding:12px;border-radius:12px}.result-grid strong{display:block;font-size:23px}.hidden{display:none!important}.admin-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.key-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:12px 0}.key-cell{min-width:0}.key-cell label{font-size:12px;color:var(--muted);text-align:center}.key-cell select{padding:8px 2px;text-align:center;border-radius:8px;font-size:14px}.notice{padding:12px;border-radius:12px;background:#5b4510;color:#ffe9a0;font-size:13px;line-height:1.55}.success{color:var(--green)}.error{color:var(--red)}footer{text-align:center;color:var(--muted);font-size:13px;padding:15px}
+@media(max-width:520px){.panel{padding:16px}.choice-grid{gap:7px}.choice{padding:14px 4px}.qrow{grid-template-columns:30px repeat(5,minmax(0,1fr));gap:4px;padding:6px 2px}.bubble{max-width:46px;font-size:13px}.admin-row{grid-template-columns:1fr}.key-grid{grid-template-columns:repeat(6,1fr)}h2{font-size:21px}}
+</style>
+</head>
+<body>
+<header>
+  <small>RAJASTHAN CET • 12TH LEVEL</small>
+  <h1>Rajasthan CET<br>Marks Calculator</h1>
+  <p>OMR में भरे गए उत्तर चुनें और अपने अनुमानित अंक तुरंत देखें।</p>
+</header>
+<main>
+<section class="panel" id="studentPanel">
+  <h2>1. आपकी जानकारी</h2>
+  <div class="field"><label for="studentName">पूरा नाम</label><input id="studentName" maxlength="70" placeholder="अपना नाम लिखें"></div>
+  <div class="field"><label for="mobile">मोबाइल नंबर (वैकल्पिक)</label><input id="mobile" inputmode="numeric" maxlength="10" placeholder="10 अंकों का नंबर"></div>
+  <label class="checks"><input type="checkbox" id="consent"><span>मैं सहमत हूँ कि यह वेबसाइट मेरे द्वारा भरे गए उत्तरों के आधार पर इसी डिवाइस पर परिणाम दिखाए।</span></label>
+  <h3>आपकी Shift</h3><div class="choice-grid" id="shiftChoices"></div>
+  <p class="help">Shift 1–2: 1 दिसंबर • Shift 3–4: 2 दिसंबर • Shift 5–6: 3 दिसंबर (आधिकारिक परीक्षा समय-सारणी के अनुसार सत्यापित करें)।</p>
+  <h3>आपकी Series (Question Paper पर लिखी)</h3><div class="choice-grid series" id="seriesChoices"></div>
+  <p class="help">सही Shift और Series चुनें। गलत चयन से परिणाम गलत हो सकता है।</p>
+</section>
+<section class="panel" id="answerPanel">
+  <h2>2. अपने Answers भरें (120 प्रश्न)</h2>
+  <p class="help">OMR में जो विकल्प भरा था, वही चुनें। E = पाँचवाँ विकल्प। कोई गोला नहीं भरा था तो खाली छोड़ें। गलती से चयन हो तो उसी गोले को दोबारा दबाकर हटाएँ।</p>
+  <div class="answer-head"><span>A–D भरे: <b class="stat" id="filledCount">0</b></span><span>E भरे: <b class="stat" id="eCount">0</b></span><span>खाली: <b class="stat" id="blankCount">120</b></span></div>
+  <div id="questions"></div>
+  <button class="primary" id="calculate">मेरे Marks दिखाएँ</button>
+  <div id="result" class="result hidden" aria-live="polite"></div>
+</section>
+<section class="panel" id="adminPanel">
+  <h2>3. Admin Panel</h2>
+  <p class="help">Answer Key सेट करने के लिए Admin लॉगिन करें।</p>
+  <div id="adminLogin">
+    <div class="field"><label for="adminPassword">Admin Password</label><input id="adminPassword" type="password" placeholder="पासवर्ड"></div>
+    <button class="secondary" id="loginBtn">Admin Login</button>
+    <p id="loginMessage" class="help error"></p>
+  </div>
+  <div id="adminTools" class="hidden">
+    <div class="notice">पहले Shift और Series चुनें, फिर 120 प्रश्नों की सही Answer Key भरकर सेव करें। सभी 24 सेट अलग-अलग सेव किए जा सकते हैं।</div>
+    <div class="admin-row">
+      <div class="field"><label for="adminShift">Shift</label><select id="adminShift"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+      <div class="field"><label for="adminSeries">Series</label><select id="adminSeries"><option>A</option><option>B</option><option>C</option><option>D</option></select></div>
+    </div>
+    <div id="adminKeyGrid"></div>
+    <button class="primary" id="saveKey">Answer Key सेव करें</button>
+    <p id="saveMessage" class="help"></p>
+    <div class="field"><label for="newPassword">नया Admin Password (वैकल्पिक)</label><input id="newPassword" type="password" placeholder="कम-से-कम 8 अक्षर"></div>
+    <button class="secondary" id="changePassword">पासवर्ड बदलें</button>
+    <button class="secondary danger" id="logoutBtn">Logout</button>
+  </div>
+</section>
+<div class="notice">महत्वपूर्ण: यह एक निःशुल्क, ब्राउज़र-आधारित अनुमानित कैलकुलेटर है। यह आधिकारिक RSSB परिणाम नहीं है। अंक तभी सही होंगे जब Admin सही आधिकारिक Answer Key सेव करेगा।</div>
+</main>
+<footer>Rajasthan CET Marks Calculator • विद्यार्थी के उत्तर सर्वर पर अपलोड नहीं होते।</footer>
+<script>
+// सुरक्षा: सार्वजनिक वेबसाइट पर यह client-side password असली सुरक्षित Admin Authentication नहीं है।
+// इसे बदलें; वास्तविक गोपनीयता/सुरक्षा के लिए Firebase Authentication + Firestore Rules आवश्यक हैं।
+const DEFAULT_ADMIN_PASSWORD = "CETadmin@2026";
+const STORAGE_KEY = "rcmc_answer_keys_v1";
+const PASSWORD_KEY = "rcmc_admin_password_v1";
+const MARKS = {correct:2, wrong:-1/3, blank:-1/3, e:0};
+let selectedShift = "1", selectedSeries = "A";
+let answers = Array(120).fill("");
+const $ = id => document.getElementById(id);
+const keys = () => JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+const setKey = (s,ser) => keys()[`${s}-${ser}`] || Array(120).fill("");
+const keyId = (s,ser) => `${s}-${ser}`;
+function makeChoices(){
+  $("shiftChoices").innerHTML = "";
+  for(let i=1;i<=6;i++){const b=document.createElement("button");b.className="choice"+(String(i)===selectedShift?" active":"");b.textContent=i;b.onclick=()=>{selectedShift=String(i);makeChoices();};$("shiftChoices").append(b);}
+  $("seriesChoices").innerHTML = "";
+  ["A","B","C","D"].forEach(x=>{const b=document.createElement("button");b.className="choice"+(x===selectedSeries?" active":"");b.textContent=x;b.onclick=()=>{selectedSeries=x;makeChoices();};$("seriesChoices").append(b);});
+}
+function renderQuestions(){
+  const host=$("questions");host.innerHTML="";
+  for(let start=0;start<120;start+=10){
+    const group=document.createElement("div");group.className="qgroup";
+    const h=document.createElement("h3");h.textContent=`प्रश्न ${start+1} – ${start+10}`;group.append(h);
+    for(let i=start;i<start+10;i++){
+      const row=document.createElement("div");row.className="qrow";
+      const num=document.createElement("div");num.className="qnum";num.textContent=i+1;row.append(num);
+      ["A","B","C","D","E"].forEach(opt=>{
+        const b=document.createElement("button");b.className="bubble"+(opt==="E"?" e":"")+(answers[i]===opt?" selected":"");b.textContent=opt;
+        b.setAttribute("aria-label",`प्रश्न ${i+1}, विकल्प ${opt}`);
+        b.onclick=()=>{answers[i]=answers[i]===opt?"":opt;renderQuestions();updateCounts();$("result").classList.add("hidden");};
+        row.append(b);
+      });group.append(row);
+    }host.append(group);
+  }
+  updateCounts();
+}
+function updateCounts(){
+ const nonE=answers.filter(x=>["A","B","C","D"].includes(x)).length;
+ $("filledCount").textContent=nonE;$("eCount").textContent=answers.filter(x=>x==="E").length;$("blankCount").textContent=answers.filter(x=>!x).length;
+}
+function calculate(){
+ if(!$("consent").checked){alert("कृपया सहमति बॉक्स चुनें।");return;}
+ const key=setKey(selectedShift,selectedSeries);
+ if(key.filter(Boolean).length!==120){$("result").classList.remove("hidden");$("result").innerHTML='<p class="error"><b>इस Shift और Series की Answer Key अभी Admin ने पूरी सेव नहीं की है।</b></p>';return;}
+ let correct=0,wrong=0,blank=0,e=0;
+ answers.forEach((a,i)=>{if(a==="E")e++;else if(a==="")blank++;else if(a===key[i])correct++;else wrong++;});
+ const result=$("result");result.classList.remove("hidden");
+ if(blank>12){
+   result.innerHTML='<p class="error"><b>12 से ज्यादा प्रश्न खाली हैं। दिए गए नियम के अनुसार OMR जांच नहीं की जा सकती।</b></p><p class="help">खाली प्रश्न: '+blank+'</p>';
+   result.scrollIntoView({behavior:"smooth",block:"center"});return;
+ }
+ const total=correct*MARKS.correct+wrong*MARKS.wrong+blank*MARKS.blank;
+ const name=$("studentName").value.trim()||"विद्यार्थी";
+ const safeName=name.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ result.innerHTML=`<h3>आपका अनुमानित Result</h3><p>${safeName} • Shift ${selectedShift} • Series ${selectedSeries}</p><div class="score">${total.toFixed(2)} अंक</div><div class="result-grid"><div><span>सही उत्तर</span><strong>${correct}</strong></div><div><span>गलत उत्तर</span><strong>${wrong}</strong></div><div><span>खाली प्रश्न</span><strong>${blank}</strong></div><div><span>E विकल्प</span><strong>${e}</strong></div></div><p class="help">गणना: सही +2, गलत −⅓, खाली −⅓, E भरा 0। कुल प्रश्न 120। यह गणना दिए गए marking rule पर आधारित है।</p><button class="secondary" onclick="window.print()">Result Print / PDF</button>`;
+ result.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function adminPassword(){return localStorage.getItem(PASSWORD_KEY)||DEFAULT_ADMIN_PASSWORD;}
+function makeAdminGrid(){
+ const host=$("adminKeyGrid");host.innerHTML="";
+ const key=setKey($("adminShift").value,$("adminSeries").value);
+ for(let start=0;start<120;start+=10){
+  const title=document.createElement("h3");title.textContent=`प्रश्न ${start+1}–${start+10}`;host.append(title);
+  const grid=document.createElement("div");grid.className="key-grid";
+  for(let i=start;i<start+10;i++){
+   const cell=document.createElement("div");cell.className="key-cell";
+   const label=document.createElement("label");label.textContent=i+1;
+   const sel=document.createElement("select");sel.dataset.index=i;
+   sel.innerHTML='<option value="">—</option>'+["A","B","C","D","E"].map(o=>`<option value="${o}">${o}</option>`).join("");
+   sel.value=key[i]||"";cell.append(label,sel);grid.append(cell);
+  }host.append(grid);
+ }
+}
+$("calculate").onclick=calculate;
+$("loginBtn").onclick=()=>{if($("adminPassword").value===adminPassword()){$("adminLogin").classList.add("hidden");$("adminTools").classList.remove("hidden");makeAdminGrid();$("loginMessage").textContent="";}else $("loginMessage").textContent="पासवर्ड गलत है।";};
+$("adminShift").onchange=makeAdminGrid;$("adminSeries").onchange=makeAdminGrid;
+$("saveKey").onclick=()=>{const values=Array.from($("adminKeyGrid").querySelectorAll("select")).map(s=>s.value);if(values.some(v=>!v)){ $("saveMessage").textContent="सभी 120 उत्तर भरना आवश्यक है।";$("saveMessage").className="help error";return;}const all=keys();all[keyId($("adminShift").value,$("adminSeries").value)]=values;localStorage.setItem(STORAGE_KEY,JSON.stringify(all));$("saveMessage").textContent="Answer Key इस ब्राउज़र में सेव हो गई।";$("saveMessage").className="help success";};
+$("changePassword").onclick=()=>{const p=$("newPassword").value;if(p.length<8){alert("कम-से-कम 8 अक्षर का पासवर्ड लिखें।");return;}localStorage.setItem(PASSWORD_KEY,p);$("newPassword").value="";alert("पासवर्ड बदल दिया गया। यह केवल इसी ब्राउज़र में लागू है।");};
+$("logoutBtn").onclick=()=>{$("adminTools").classList.add("hidden");$("adminLogin").classList.remove("hidden");$("adminPassword").value="";};
+makeChoices();renderQuestions();
+</script>
+</body>
+</html>
